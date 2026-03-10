@@ -46,7 +46,7 @@ DOM-based XSS occurs when the vulnerability exists entirely in client-side JavaS
 The server may be secure, but the JavaScript code dynamically inserts unsafe data into the page DOM.
 
 ## What This Lab Demonstrates
-This project demonstrates how Cross-Site Scripting (XSS) vulnerabilities work in a simple web application and how they can be tested, detected, and secured.
+This project demonstrates how Stored Cross-Site Scripting (XSS) work in a simple web application that resembles a forum, and guide through how the vunerabilities can be tested, detected, and secured.
 
 The system is built using:
 - PHP
@@ -167,26 +167,22 @@ sudo chmod 666 posts.json
 sudo chmod 666 comments.json
 ```
 ### 8️⃣ Add Code to Files
-Paste your vulnerable PHP forum code into:
+Copy and paste the code from the file `index.php` into:
 ```
 sudo nano index.php
 ```
 Save and exit.
 
-Add style.css: 
+Copy and paste the code from the file `style.txt` into: 
 ```
 sudo nano style.css
 ```
-Paste styling code.
-
 Save and exit.
 
-Add script.js: 
+Copy and paste the code from the file `script.txt`: 
 ```
 sudo nano script.js
 ```
-Paste DOM XSS vulnerable JavaScript.
-
 Save and exit.
 
 ### 9️⃣ Restart Apache
@@ -195,7 +191,7 @@ sudo systemctl restart apache2
 ```
 ### 🔟 Open Website
 
-Open browser in Kali or another device.
+Open browser on another device.
 Visit:
 ```
 http://YOUR_IP_ADDRESS
@@ -232,8 +228,64 @@ Expected result:
 - Every time the page loads, the alert appears.
 
 ## Detecting
+To detect potential XSS attacks, additional input inspection code was added at the beginning of `index.php`.
+
+Copy and paste the code from the file `add_detection.txt` into the beginning of `index.php`:
+```
+sudo nano index.php
+```
+
+The detection system checks whether user input contains common malicious patterns, such as:
+```
+<script>
+javascript:
+onerror
+onload
+eval(
+```
+When suspicious input is detected, the request is blocked, a warning message appears, and the attempt is logged for monitoring.
 
 ## Securing
+After detecting the vulnerabilities, the system was secured by modifying the original index.php code.
+The goal was to keep all features working and prevent malicious script execution.
+
+```
+sudo nano index.php
+```
+First delete all the current code, then copy and paste the code from the file `secured_index.php`.
+Save and exit.
+When you try to search, comment, or post the malicious script, no alert is popping up. Instead, the script is simply printed as text in the post or comment section.
+
+Main security improvements made in the secured code include the following:
+
+### Escaping User Output
+All user-generated content is escaped using `htmlspecialchars()`.
+For example, the original vulnerable code is
+```
+<?php echo $p["content"]; ?>
+```
+Secure version:
+```
+<?php echo htmlspecialchars($p["content"], ENT_QUOTES, 'UTF-8'); ?>
+```
+This converts special characters such as `< > " '` into harmless HTML entities.\
+
+### Securing User Input
+The original JavaScript used `innerHTML` which allows HTML injection.
+It was replaced with `textContent`
+Example:
+```
+div.textContent = "Search results for: " + search;
+```
+This ensures that user input is treated as plain text rather than executable code.
+
+### Content Security Policy (CSP)
+A Content Security Policy was added to restrict where scripts can execute.
+Example:
+```
+Content-Security-Policy: default-src 'self'; script-src 'self';
+```
+This prevents execution of inline scripts and scripts from external malicious sources.
 
 ## Resources
 1. Cross Site Scripting (XSS)
