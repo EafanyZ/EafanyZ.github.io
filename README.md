@@ -15,12 +15,23 @@ Because the code runs in the victim’s browser, it can:
 
 ### Three types of XSS
 
+#### Reflected XSS
+Reflected XSS occurs when user input from a request (such as a URL parameter or search query) is immediately displayed on the page without proper validation or sanitization.\
+The malicious script is not stored on the server but is reflected directly in the response.
+
+Example scenario:
+1. A website search page displays the search query.
+2. An attacker sends a malicious link to a victim.
+3. When the victim clicks the link, the script executes.
+
 #### Stored XSS (Persistent XSS)
+Stored XSS occurs when malicious scripts are permanently stored on the server, such as in posts, comments, and user profiles. \
+Every user who visits the page will execute the script.
 
-Malicious input is saved on the server (e.g., in a database or file).\
-When another user loads the page, the stored script executes.
-
-Example:
+Example scenarios:
+1. An attacker posts a comment containing a malicious script.
+2. The script is stored in the database.
+3. Every visitor viewing the page executes the script.
 
 A user posts:
 ```
@@ -29,10 +40,20 @@ A user posts:
 
 If stored and displayed without sanitization, every visitor triggers the alert.
 
+#### DOM-Based XSS
+DOM-based XSS occurs when the vulnerability exists entirely in client-side JavaScript.
+
+The server may be secure, but the JavaScript code dynamically inserts unsafe data into the page DOM.
+
 ## What This Lab Demonstrates
-- Stored XSS (posts & comments)
-- Reflected XSS
-- DOM-Based XSS (search parameter)
+This project demonstrates how Cross-Site Scripting (XSS) vulnerabilities work in a simple web application and how they can be tested, detected, and secured.
+
+The system is built using:
+- PHP
+- JavaScript
+- Kali Linux Apache server
+
+The project intentionally starts with a vulnerable version of index.php, then gradually adds testing for XSS, detection system, and security fixes.
 
 ## Tools Used
 - Raspberry Pi, installed with Kali Linux
@@ -97,7 +118,7 @@ sudo nano posts.json
 sudo nano comments.json
 ```
 
-### 5️⃣ Editing Files with Nano
+### 5️⃣ Keys to Edit Files with Nano
 When using nano:
 ```
 Ctrl + O → Save
@@ -185,6 +206,30 @@ http://192.168.1.15
 ```
 
 ## Testing
+### Testing Reflected XSS
+
+Use the search bar or URL parameter.
+
+Example URL:
+```
+http://localhost/BIGZZIT/index.php?search=<script>alert('Reflected XSS')</script>
+```
+If the website reflects the input without filtering, the browser executes the script.
+
+Expected result:
+```
+Alert popup appears
+```
+### Testing Stored XSS
+
+Enter the following payload via creating post or comment.
+```
+<script>alert('Stored XSS')</script>
+```
+
+Expected result:
+- The script is stored in the system.
+- Every time the page loads, the alert appears.
 
 ## Detecting
 
