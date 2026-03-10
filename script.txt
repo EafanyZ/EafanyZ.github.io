@@ -1,0 +1,13 @@
+function doSearch() {
+    let q = document.getElementById("searchInput").value;
+    window.location = "?search=" + q;
+}
+
+let params = new URLSearchParams(window.location.search);
+let search = params.get("search");
+
+if (search) {
+    let div = document.createElement("div");
+    div.innerHTML = "Search results for: " + search;
+    document.body.appendChild(div);
+}

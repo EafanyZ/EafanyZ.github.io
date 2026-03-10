@@ -1,0 +1,43 @@
+<?php
+function detect_xss($input) {
+
+    $patterns = [
+        '/<script/i',
+        '/javascript:/i',
+        '/onerror=/i',
+        '/onload=/i',
+        '/<iframe/i',
+        '/<img/i',
+        '/alert\s*\(/i',
+        '/eval\s*\(/i'
+    ];
+
+    foreach ($patterns as $pattern) {
+        if (preg_match($pattern, $input)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function log_attack($input) {
+    $ip = $_SERVER['REMOTE_ADDR'];
+    $time = date("Y-m-d H:i:s");
+    $log = "[$time] IP: $ip | Payload: $input\n";
+    file_put_contents("xss_log.txt", $log, FILE_APPEND);
+}
+
+foreach ($_GET as $value) {
+    if (detect_xss($value)) {
+        log_attack($value);
+        die("<script>alert('⚠ Are you trying to perform XSS? This attempt has been logged.');</script>");
+    }
+}
+
+foreach ($_POST as $value) {
+    if (detect_xss($value)) {
+        log_attack($value);
+        die("<script>alert('⚠ Are you trying to perform XSS? This attempt has been logged.');</script>");
+    }
+}
+?>

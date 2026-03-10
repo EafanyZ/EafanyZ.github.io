@@ -1,0 +1,83 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef3f9;
+}
+
+/* ===== TOP BAR ===== */
+#top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: white;
+    border-bottom: 2px solid #1e4fd8;
+}
+
+#logo {
+    font-size: 42px;
+    font-weight: bold;
+    background: linear-gradient(to right, #1e4fd8, #4da3ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+#search-container {
+    flex: 1;
+    text-align: center;
+}
+
+#search-container input {
+    width: 300px;
+}
+
+#login-container {
+    text-align: right;
+}
+
+/* ===== CENTER CONTENT ===== */
+#content {
+    width: 700px;
+    margin: 40px auto;
+}
+
+/* ===== BOXES ===== */
+.box {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+textarea, input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+}
+
+button {
+    margin-top: 10px;
+    background: #1e4fd8;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #163bb0;
+}
+
+.comment {
+    margin-top: 10px;
+    background: #f4f7fc;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.reflected {
+    text-align: center;
+    padding: 10px;
+    background: #fff3cd;
+}
